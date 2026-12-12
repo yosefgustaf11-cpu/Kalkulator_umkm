@@ -3,127 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator HPP & Harga Jual UMKM</title>
+    <title>Kalkulator HPP & Harga Jual UMKM Pro</title>
     <style>
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: #f3f4f6; margin: 0; padding: 16px; color: #1f2937; }
-        .container { max-width: 480px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        h1 { font-size: 20px; text-align: center; color: #059669; margin-bottom: 4px; }
-        p.subtitle { text-align: center; font-size: 13px; color: #6b7280; margin-top: 0; margin-bottom: 20px; }
+        body { background-color: #f0fdf4; margin: 0; padding: 14px; color: #1f2937; }
+        .container { max-width: 480px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 18px; box-shadow: 0 6px 20px rgba(5, 150, 105, 0.1); }
+        .header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 14px; }
+        .badge-top { background: #d1fae5; color: #065f46; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
+        h1 { font-size: 21px; color: #047857; margin: 4px 0; }
+        p.subtitle { font-size: 13px; color: #6b7280; margin: 0; }
         .form-group { margin-bottom: 14px; }
-        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-        input { width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
-        input:focus { outline: none; border-color: #059669; }
-        button { width: 100%; padding: 14px; background-color: #059669; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 8px; }
-        button:active { background-color: #047857; }
-        .result-box { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 16px; border-radius: 12px; margin-top: 20px; display: none; }
-        .result-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
-        .result-highlight { font-size: 18px; font-weight: bold; color: #047857; border-top: 1px dashed #6ee7b7; padding-top: 10px; margin-top: 10px; }
-        .monetize-box { margin-top: 24px; padding: 16px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #374151; }
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        .prefix { position: absolute; left: 12px; font-size: 14px; font-weight: bold; color: #6b7280; }
+        input { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 15px; font-weight: 600; color: #111827; }
+        input.has-prefix { padding-left: 38px; }
+        input:focus { outline: none; border-color: #059669; background: #f9fafb; }
+        .btn-group { display: flex; gap: 10px; margin-top: 12px; }
+        .btn-calc { flex: 3; padding: 14px; background: linear-gradient(135deg, #059669, #047857); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .btn-reset { flex: 1; padding: 14px; background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .result-box { background: #ecfdf5; border: 1.5px solid #6ee7b7; padding: 16px; border-radius: 14px; margin-top: 20px; display: none; }
+        .result-header { font-size: 13px; font-weight: bold; color: #065f46; text-transform: uppercase; margin-bottom: 12px; text-align: center; }
+        .result-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13.5px; color: #374151; }
+        .result-highlight { background: #ffffff; padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-top: 12px; border: 1px dashed #10b981; }
+        .result-highlight span:first-child { font-size: 14px; font-weight: bold; color: #065f46; }
+        .result-highlight span:last-child { font-size: 20px; font-weight: 800; color: #059669; }
+        .btn-wa { width: 100%; margin-top: 12px; padding: 12px; background-color: #25D366; color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .monetize-box { margin-top: 24px; padding: 16px; background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 14px; }
         .monetize-title { font-size: 14px; font-weight: bold; color: #92400e; margin-bottom: 12px; text-align: center; }
-        .affiliate-btn { display: block; background: #f97316; color: white; text-decoration: none; padding: 11px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; text-align: center; margin-bottom: 8px; }
+        .affiliate-btn { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #f97316, #ea580c); color: white; text-decoration: none; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
         .affiliate-btn:last-child { margin-bottom: 0; }
+        .tag-promo { background: #fef08a; color: #9a3412; font-size: 10px; padding: 3px 7px; border-radius: 6px; font-weight: 800; margin-left: 8px; }
     </style>
 </head>
 <body>
-
 <div class="container">
-    <h1>Kalkulator HPP & Harga Jual</h1>
-    <p class="subtitle">Hitung modal & untung bersih jualan anti rugi</p>
-
-    <div class="form-group">
-        <label>Total Modal Bahan Baku (Rp)</label>
-        <input type="number" id="bahan" placeholder="Contoh: 50000">
+    <div class="header">
+        <span class="badge-top">GRATIS UNTUK PEDAGANG & UMKM</span>
+        <h1>Kalkulator HPP & Harga Jual</h1>
+        <p class="subtitle">Hitung modal & untung bersih anti boncos</p>
     </div>
     <div class="form-group">
-        <label>Biaya Kemasan & Gas/Listrik (Rp)</label>
-        <input type="number" id="operasional" placeholder="Contoh: 15000">
+        <label>Total Modal Bahan Baku</label>
+        <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="text" inputmode="numeric" id="bahan" class="has-prefix format-uang" placeholder="50.000">
+        </div>
     </div>
     <div class="form-group">
-        <label>Jumlah Porsi / Produk yang Dihasilkan</label>
+        <label>Biaya Kemasan, Gas & Listrik</label>
+        <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="text" inputmode="numeric" id="operasional" class="has-prefix format-uang" placeholder="15.000">
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Jumlah Porsi / Produk Dihasilkan</label>
         <input type="number" id="porsi" placeholder="Contoh: 10" value="1">
     </div>
     <div class="form-group">
-        <label>Target Untung Bersih per Porsi (Rp)</label>
-        <input type="number" id="untung" placeholder="Contoh: 5000">
+        <label>Target Untung Bersih per Porsi</label>
+        <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="text" inputmode="numeric" id="untung" class="has-prefix format-uang" placeholder="5.000">
+        </div>
     </div>
     <div class="form-group">
         <label>Potongan Admin Aplikasi / Ojol (%)</label>
-        <input type="number" id="admin" placeholder="Isi 0 jika jual offline, misal 20 untuk GoFood/Shopee" value="0">
+        <input type="number" id="admin" placeholder="Isi 0 jika jual offline, misal 20" value="0">
     </div>
-
-    <button onclick="hitungHPP()">Hitung Harga Jual Sekarang</button>
-
+    <div class="btn-group">
+        <button class="btn-calc" onclick="hitungHPP()">Hitung Sekarang</button>
+        <button class="btn-reset" onclick="resetForm()">Reset</button>
+    </div>
     <div class="result-box" id="hasilBox">
-        <div class="result-item">
-            <span>Modal (HPP) per Porsi:</span>
-            <strong id="outHpp">Rp 0</strong>
-        </div>
-        <div class="result-item">
-            <span>Biaya Potongan Admin:</span>
-            <strong id="outAdmin">Rp 0</strong>
-        </div>
-        <div class="result-item">
-            <span>Untung Bersih Anda:</span>
-            <strong id="outUntung">Rp 0</strong>
-        </div>
-        <div class="result-item result-highlight">
-            <span>Rekomendasi Harga Jual:</span>
-            <span id="outJual">Rp 0</span>
-        </div>
+        <div class="result-header">Hasil Analisis Harga Jual</div>
+        <div class="result-item"><span>Modal (HPP) per Porsi:</span><strong id="outHpp">Rp 0</strong></div>
+        <div class="result-item"><span>Biaya Potongan Admin:</span><strong id="outAdmin">Rp 0</strong></div>
+        <div class="result-item"><span>Untung Bersih per Porsi:</span><strong id="outUntung">Rp 0</strong></div>
+        <div class="result-item"><span>Estimasi Total Omzet:</span><strong id="outOmzet">Rp 0</strong></div>
+        <div class="result-highlight"><span>Harga Jual / Porsi:</span><span id="outJual">Rp 0</span></div>
+        <button class="btn-wa" onclick="kirimWA()">Salin & Bagikan ke WhatsApp</button>
     </div>
-
-    <!-- TEMPEL LINK SHOPEE AFFILIATE ANDA DI BAWAH INI -->
     <div class="monetize-box">
-        <div class="monetize-title">Rekomendasi Alat Jualan Murah & Laris</div>
-        
-        <a href="https://s.shopee.co.id/9V3l5O5dlL?exp_info=tt_RPvL7w0V" target="_blank" class="affiliate-btn">
-            1. Timbangan Dapur Digital Akurat (Promo)
+        <div class="monetize-title">Perlengkapan Jualan Murah & Terlaris</div>
+        <a href="https://shopee.co.id" target="_blank" class="affiliate-btn">
+            <span>1. Timbangan Dapur Digital Akurat</span><span class="tag-promo">TERLARIS</span>
         </a>
-        
-        <a href="https://s.shopee.co.id/4Vf58QJQr4?share_channel_code=1" target="_blank" class="affiliate-btn">
-            2. Kemasan Standing Pouch & Plastik Makanan
+        <a href="https://shopee.co.id" target="_blank" class="affiliate-btn">
+            <span>2. Kemasan Standing Pouch & Plastik</span><span class="tag-promo">DISKON</span>
         </a>
-        
-        <a href="https://s.shopee.co.id/20xk9xQXiV?share_channel_code=1" target="_blank" class="affiliate-btn">
-            3. Mesin Sealer Kemasan & Cup Sealer Murah
+        <a href="https://shopee.co.id" target="_blank" class="affiliate-btn">
+            <span>3. Mesin Sealer & Cup Sealer Murah</span><span class="tag-promo">PROMO</span>
         </a>
     </div>
 </div>
-
 <script>
-    function formatRupiah(angka) {
-        return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
-    }
-
+    document.querySelectorAll('.format-uang').forEach(i => {
+        i.addEventListener('input', function() {
+            let a = this.value.replace(/[^0-9]/g, '');
+            this.value = a ? parseInt(a, 10).toLocaleString('id-ID') : '';
+        });
+    });
+    function ambil(id) { return parseFloat(document.getElementById(id).value.replace(/\./g, '')) || 0; }
+    function rp(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
+    let teksWA = "";
     function hitungHPP() {
-        let bahan = parseFloat(document.getElementById('bahan').value) || 0;
-        let operasional = parseFloat(document.getElementById('operasional').value) || 0;
-        let porsi = parseFloat(document.getElementById('porsi').value) || 1;
-        let untung = parseFloat(document.getElementById('untung').value) || 0;
-        let adminPersen = parseFloat(document.getElementById('admin').value) || 0;
-
-        if (porsi <= 0) porsi = 1;
-
-        let hppPerPorsi = (bahan + operasional) / porsi;
-        let hargaSebelumAdmin = hppPerPorsi + untung;
-        let faktorPembagi = 1 - (adminPersen / 100);
-        
-        if (faktorPembagi <= 0) {
-            alert("Potongan admin tidak boleh 100% atau lebih!");
-            return;
-        }
-
-        let hargaJual = hargaSebelumAdmin / faktorPembagi;
-        let biayaAdmin = hargaJual - hargaSebelumAdmin;
-
-        document.getElementById('outHpp').innerText = formatRupiah(hppPerPorsi);
-        document.getElementById('outAdmin').innerText = formatRupiah(biayaAdmin);
-        document.getElementById('outUntung').innerText = formatRupiah(untung);
-        document.getElementById('outJual').innerText = formatRupiah(hargaJual);
+        let b = ambil('bahan'), o = ambil('operasional'), p = parseFloat(document.getElementById('porsi').value) || 1;
+        let u = ambil('untung'), adm = parseFloat(document.getElementById('admin').value) || 0;
+        if (p <= 0) p = 1;
+        let hpp = (b + o) / p, sblm = hpp + u, f = 1 - (adm / 100);
+        if (f <= 0) { alert("Potongan admin maksimal 99%"); return; }
+        let jual = sblm / f, bAdm = jual - sblm, omzet = jual * p;
+        document.getElementById('outHpp').innerText = rp(hpp);
+        document.getElementById('outAdmin').innerText = rp(bAdm);
+        document.getElementById('outUntung').innerText = rp(u);
+        document.getElementById('outOmzet').innerText = rp(omzet);
+        document.getElementById('outJual').innerText = rp(jual);
         document.getElementById('hasilBox').style.display = 'block';
+        teksWA = `*HASIL HITUNG HARGA JUAL UMKM*%0A• Modal/Porsi: ${rp(hpp)}%0A• Potongan Admin: ${rp(bAdm)}%0A• Untung Bersih: ${rp(u)}%0A• *Harga Jual: ${rp(jual)}*%0A%0AHitung modal gratis di:%0A${window.location.href}`;
     }
+    function resetForm() {
+        ['bahan','operasional','untung'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('porsi').value = '1';
+        document.getElementById('admin').value = '0';
+        document.getElementById('hasilBox').style.display = 'none';
+    }
+    function kirimWA() { if (teksWA) window.open(`https://wa.me{teksWA}`, '_blank'); }
 </script>
-
 </body>
 </html>
